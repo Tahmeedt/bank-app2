@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Bank app</title>
+    <style>
+        body {
+            background-color: #1E5AAA;
+        }
+
+        .title {
+            display: flex;
+            justify-content: center;
+        }
+
+        .account-form {
+                width: fit-content;
+                margin: 0 auto;
+                border: 2px solid white;
+                padding: 10px;
+                border-radius: 20px;
+        }
+
+        #button-form{
+             display: block;
+             margin: 0 auto;
+             border: 2px solid white;
+             border-radius: 10px;
+             padding: 4px;
+        }
+
+        #error-form{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="title">Create your account</h1>
+
+    <div class="account-form">
+        <label>Name:</label>
+        <input type="text" id="name"><br><br>
+        <label>Email:</label>
+        <input type="email" id="email"><br><br>
+        <label>Phone:</label>
+        <input type="text" id="phone"><br><br>
+        <button onclick="main()"  id="button-form">Submit</button>
+    </div>
+    <p id="error-form"></p>
+
+    <script>
+
+        var button = document.getElementById("button-form")
+        var error = document.getElementById("error-form")
+
+         function main() {
+            var name = document.getElementById("name").value
+            var email = document.getElementById("email").value
+            var phone = document.getElementById("phone").value
+
+            if ( name == "" || email == "" || phone == ""){
+                document.getElementById("error-form").innerHTML = "Please fill in all fields!"
+            } else{
+                const user = {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    balance: 100,
+                    lastTransaction: "No transactions yet",
+                    history: []
+                };
+                localStorage.setItem("user", JSON.stringify(user));
+                alert("Account Created")
+                window.location.href = "index2.html"
+            }
+        }
+    </script>
+
+</body>
+
+</html>

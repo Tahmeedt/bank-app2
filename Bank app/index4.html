@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Bank app/account</title>
+    <style>
+        body {
+            margin-left: 0px;
+            margin-top: 0px;
+            margin-right: 0px;
+            background-color: #F2F4F7;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+            font-size: larger;
+        }
+
+        .nav {
+            width: auto;
+            height: 30px;
+            background-color: #1E5AAA;
+            padding: 10px;
+            display: flex;
+        }
+
+        .nav2 {
+            margin-top: 4px;
+            margin-left: 15px
+        }
+
+        .title-nav {
+            font-size: 30px;
+            margin-top: -2px;
+        }
+
+        .title {
+            display: flex;
+            justify-content: center;
+        }
+
+        .account-form {
+            width: fit-content;
+            margin: 0 auto;
+            border: 1px solid black;
+            padding: 10px;
+            border-radius: 20px;
+        }
+        
+        #settings-btn {
+            margin-left: auto;
+            font-size: 24px;
+            color: white;
+            padding-right: 10px;
+        }
+
+        #settings-btn:hover{
+            transform: scale(1.2);
+            transition: 0.2s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav">
+            <a class="title-nav">Bank</a>
+            <div class="nav2">
+                <a class="home" href="index2.html">Home</a>
+                <a href="index3.html">Transaction</a>
+                <a href="index4.html">Account</a>
+            </div>
+            <a href="index5.html" id="settings-btn">⚙️</a>
+        </div>
+    </nav>
+
+    <h1>Account</h1>
+    <h2 id="account-name"></h2>
+    <h2 id="account-email"></h2>
+    <h2 id="account-phone"></h2>
+    <script>
+        const user = JSON.parse(localStorage.getItem("user")); 
+
+        document.getElementById("account-name").innerHTML = "Name: " + user.name
+        document.getElementById("account-email").innerHTML = "Email: " + user.email
+        document.getElementById("account-phone").innerHTML = "Phone: " + user.phone
+    </script>
+</body>
+
+</html>

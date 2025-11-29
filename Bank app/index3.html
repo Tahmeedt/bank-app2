@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Bank app/transactions</title>
+    <style>
+        body {
+            margin-left: 0px;
+            margin-top: 0px;
+            margin-right: 0px;
+            background-color: #F2F4F7;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+            font-size: larger;
+        }
+
+        .nav {
+            width: auto;
+            height: 30px;
+            background-color: #1E5AAA;
+            padding: 10px;
+            display: flex;
+        }
+
+        .nav2 {
+            margin-top: 4px;
+            margin-left: 15px
+        }
+
+        .title-nav {
+            font-size: 30px;
+            margin-top: -2px;
+        }
+
+        .title {
+            display: flex;
+            justify-content: center;
+        }
+
+        .account-form {
+            width: fit-content;
+            margin: 0 auto;
+            border: 1px solid black;
+            background-color: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 2px 2px 4px rgb(111, 110, 110);
+        }
+
+        #button-form {
+            display: block;
+            margin: 0 auto;
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        #button-form:hover{
+            transform: scale(1.05);
+            transition: ease;
+        }
+
+        #error-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+        }
+
+        #settings-btn {
+            margin-left: auto;
+            font-size: 24px;
+            color: white;
+            padding-right: 10px;
+        }
+
+        #settings-btn:hover{
+            transform: scale(1.2);
+            transition: 0.2s ease;
+        }
+
+        #balance-form{
+            margin-top: -1px;
+        }
+
+        #see-history{
+            display: flex;
+            justify-content: center;
+            font-size: 12px;
+            color: gray;
+            text-decoration: underline;
+        }
+
+        #history-container{
+            display: none;
+            text-align: center;
+        }
+
+        #history-container ul{
+            list-style: none;
+        }
+
+        li{
+            margin-left: -28px;
+            list-style: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav"> 
+            <a class="title-nav">Bank</a>
+            <div class="nav2"> 
+                <a class="home" href="index2.html">Home</a> 
+                <a href="index3.html">Transaction</a> 
+                <a href="index4.html">Account</a> 
+            </div>
+            <a href="index5.html" id="settings-btn">⚙️</a>
+        </div>
+    </nav>
+    <h1 class="title">Make a transaction</h1>
+
+    <div class="account-form"> 
+        <p id="balance-form"></p>
+        <label>Type:</label><br>
+        <input type="radio" name="transactionType" value="withdraw">Withdrawl<br>
+        <input type="radio" name="transactionType" value="deposit">Deposit<br><br>
+        <label>Amount:</label> 
+        <input type="text" id="amount"><br><br> 
+        <label>Email:</label>
+        <input type="email" id="email"><br><br> 
+        <button onclick="main()" id="button-form">Submit</button> 
+        <p id="see-history" onclick="seeHistory()">See History</p>
+    </div>
+    <p id="error-form"></p>
+    <div id="history-container"></div>
+
+    <script> 
+    const user = JSON.parse(localStorage.getItem("user")); 
+
+    document.getElementById("balance-form").innerHTML = "Balance: £" + user.balance
+
+    
+        if (!user) {
+            alert("No account found. Redirecting...");
+            window.location.href = "index.html";
+        }
+    
+    function main() {
+         const email = document.getElementById("email").value; 
+         const amount = document.getElementById("amount").value; 
+
+         const transactionType = document.querySelector('input[name="transactionType"]:checked');
+
+        if (!transactionType) {
+            document.getElementById("error-form").innerHTML = ("Please select a transaction type!");
+            return;
+        }
+
+         if (amount == "" || email == "") { 
+            document.getElementById("error-form").innerHTML = ("Please fill in all fields!")
+            return; }
+            
+        if (email !== user.email) {
+             document.getElementById("error-form").innerHTML = ("Email does not match your account!"); 
+             return; } 
+
+             const withdrawAmount = Math.round(amount * 100) / 100;
+
+        if (isNaN(withdrawAmount) || withdrawAmount <= 0) {       
+            document.getElementById("error-form").innerHTML = ("Enter a valid amount!"); 
+            return; } 
+
+        if(transactionType.value == "withdraw"){
+
+             if (withdrawAmount > user.balance) {
+                document.getElementById("error-form").innerHTML = ("Not enough money!");
+                return;
+             }
+
+             user.balance -= withdrawAmount;
+             user.lastTransaction = "Withdrew £" + withdrawAmount;
+            
+        } else{
+
+             if (withdrawAmount > 100) {
+                document.getElementById("error-form").innerHTML = ("Too much money added");
+                return;
+            }
+
+            user.balance += withdrawAmount;
+            user.lastTransaction = "Deposited £" + withdrawAmount;
+        }
+             
+             user.history.push(user.lastTransaction);
+
+             if (user.history.length > 10) {
+                 user.history = user.history.slice(-10);
+               }
+                      
+                      localStorage.setItem("user", JSON.stringify(user)); 
+                      alert("Transaction made") 
+                      window.location.href = "index2.html"; 
+         } 
+
+         function seeHistory(){
+             const historyContainer = document.getElementById("history-container");
+
+             if (historyContainer.style.display === "block"){
+                historyContainer.style.display = "none";
+             } else {
+                if (user.history.length === 0) {
+                 historyContainer.innerHTML = "No transactions yet.";
+             } else {
+                 historyContainer.innerHTML = "<h4>Transaction History</h4><ul>" +
+                     user.history.map(item => {
+                        const color = item.startsWith("Deposit") ? "green" : "red";
+                        return `<li style="color:${color}">${item}</li>`
+                     }).join('') +
+                     "</ul>";
+                 }
+                 historyContainer.style.display = "block"; 
+             }
+         }
+    </script>
+</body>
+
+</html>

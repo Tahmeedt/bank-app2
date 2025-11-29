@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Bank app/home</title>
+    <style>
+        body {
+            margin-left: 0px;
+            margin-top: 0px;
+            margin-right: 0px;
+            background-color: #F2F4F7;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+            font-size: larger;
+        }
+
+        .nav {
+            width: auto;
+            height: 30px;
+            background-color: #1E5AAA;
+            padding: 10px;
+            display: flex;
+        }
+
+        .nav2 {
+            margin-top: 4px;
+            margin-left: 15px
+        }
+
+        .title-nav {
+            font-size: 30px;
+            margin-top: -2px;
+        }
+
+        #balance-box {
+            width: 47%;
+            height: 200px;
+            border: 2px solid rgb(228, 225, 225);
+            border-radius: 10px;
+            margin-left: 10px;
+            background-color: white;
+            box-shadow: 2px 2px 4px rgb(111, 110, 110);
+        }
+
+        #balance-title {
+            margin-left: 10px;
+        }
+
+        #balance-amount {
+            margin-left: 10px;
+        }
+
+        #greeting {
+            margin-left: 10px;
+        }
+
+        #box{
+            width: 47%;
+            height: 200px;
+            border: 2px solid rgb(228, 225, 225);
+            border-radius: 10px;
+            margin-left: 10px;
+            background-color: white;
+            box-shadow: 2px 2px 4px rgb(111, 110, 110);
+        }
+
+        #box-all{
+            display: flex;
+        }
+
+        #last-title{
+            margin-left: 10px;
+        }
+
+        #last-transaction{
+            margin-left: 10px;
+        }
+
+        #history-box{
+            width: 97%;
+            height: 100%;
+            border: 2px solid rgb(228, 225, 225);
+            border-radius: 10px;
+            margin-left: 10px;
+            margin-top: 10px;
+            background-color: white;
+            box-shadow: 2px 2px 4px rgb(111, 110, 110);
+        }
+
+        #history-title{
+            margin-left: 10px;
+        }
+
+        li{
+            margin-top: 5px;
+            font-size: larger;
+        }
+
+        #settings-btn {
+            margin-left: auto;
+            font-size: 24px;
+            color: white;
+            padding-right: 10px;
+        }
+
+        #settings-btn:hover{
+            transform: scale(1.2);
+            transition: 0.2s ease;
+        }
+        li{
+            margin-left: -28px;
+            list-style: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav">
+            <a class="title-nav">Bank</a>
+            <div class="nav2">
+                <a class="home" href="index2.html">Home</a>
+                <a href="index3.html">Transaction</a>
+                <a href="index4.html">Account</a>
+            </div>
+            <a href="index5.html" id="settings-btn">⚙️</a>
+        </div>
+    </nav>
+
+    <h1 id="greeting"></h1>
+
+    <div id="box-all">
+        <div id="balance-box">
+            <h1 id="balance-title">Your balance:</h1>
+            <h1 id="balance-amount"></h1>
+        </div>
+        
+        <div id="box">
+            <h1 id="last-title">Last transaction:</h1>
+            <h1 id="last-transaction"></h1>
+        </div>
+    </div>
+
+    <div id="history-box">
+        <h1 id="history-title">Transaction History:</h1>
+        <ul id="history-list"></ul>
+    </div>
+    
+
+    <script>
+        const user = JSON.parse(localStorage.getItem("user"));
+
+        if (!user) {
+            window.location.href = "index.html";
+            alert("No account found. Redirecting...");
+        } else {
+            document.getElementById("greeting").innerHTML = "Welcome, " + user.name;
+            document.getElementById("balance-amount").innerHTML = "£" + user.balance
+            document.getElementById("last-transaction").innerHTML =user.lastTransaction;
+        }
+
+        const historyList = document.getElementById("history-list");
+
+
+        if (!user.history || user.history.length === 0) {
+                historyList.innerHTML = "<li>No transactions yet</li>";
+            } else {
+                user.history.forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+
+                     if (item.startsWith("Deposit")) {
+                        li.style.color = "green";
+                    } else if (item.startsWith("Withdrew")) {
+                        li.style.color = "red";
+                    }
+
+                    li.style.listStyle = "none"
+                    historyList.appendChild(li);
+                });
+            }
+        
+    </script>
+</body>
+
+</html>
